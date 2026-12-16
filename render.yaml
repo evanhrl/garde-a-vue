@@ -1,0 +1,12 @@
+# Serveur de jeu + site, sur un seul service Render (offre gratuite)
+services:
+  - type: web
+    name: garde-a-vue
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /sante
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
